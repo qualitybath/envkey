@@ -412,14 +412,17 @@ export const getOrgPermissions = memoize(
 
       for (let { id: appId } of connectedApps) {
         const appRole = getAppRoleForUserOrInvitee(
-            graph,
-            appId,
-            userId,
-            accessParams
-          ),
-          permissions = appRole
-            ? Array.from(getAppPermissions(graph, appRole.id))
-            : [];
+          graph,
+          appId,
+          userId,
+          accessParams
+        );
+
+        if (!appRole) {
+          continue;
+        }
+
+        const permissions = Array.from(getAppPermissions(graph, appRole.id));
 
         if (intersection) {
           intersection = R.intersection(intersection, permissions);
